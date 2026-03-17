@@ -1,0 +1,38 @@
+asif@asif-ThinkPad-E14-Gen-2:~/spree$ docker-compose run web rails db:migrate
+Starting spree_db_1 ... done
+== 20260317070963 CreateSolidCableMessage: migrating ==========================
+-- create_table(:solid_cable_messages, {:if_not_exists=>true})
+   -> 0.0067s
+== 20260317070963 CreateSolidCableMessage: migrated (0.0068s) =================
+
+rails aborted!
+ArgumentError: Unknown migration version "7.1"; expected one of "4.2", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0" (ArgumentError)
+
+          raise ArgumentError, "Unknown migration version #{version.inspect}; expected one of #{versions.sort.join(', ')}"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/db/migrate/20260317070964_index_channels.solid_cable.rb:4:in `<main>'
+
+Caused by:
+ArgumentError: Unknown migration version "7.1"; expected one of "4.2", "5.0", "5.1", "5.2", "6.0", "6.1", "7.0" (ArgumentError)
+
+          raise ArgumentError, "Unknown migration version #{version.inspect}; expected one of #{versions.sort.join(', ')}"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/db/migrate/20260317070964_index_channels.solid_cable.rb:4:in `<main>'
+Tasks: TOP => db:migrate
+(See full trace by running task with --trace)
+asif@asif-ThinkPad-E14-Gen-2:~/spree$ 
+# frozen_string_literal: true
+
+# This migration comes from solid_cable (originally 20240103034713)
+class CreateSolidCableMessage < ActiveRecord::Migration[7.0]
+  def change
+    create_table :solid_cable_messages, if_not_exists: true do |t|
+      t.text :channel
+      t.text :payload
+
+      t.timestamps
+
+      t.index :created_at
+    end
+  end
+end
