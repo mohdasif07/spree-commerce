@@ -449,7 +449,7 @@ GEM
     stringex (2.8.6)
     stringio (3.2.0)
     thor (1.5.0)
-    thruster (0.1.19-x86_64-linux)
+    thruster (0.1.20-x86_64-linux)
     timeout (0.6.1)
     tracking_number (2.4.0)
       activesupport (>= 4.2.5)
